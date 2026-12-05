@@ -2,7 +2,7 @@
   <img src="public/logo.svg" width="100" alt="Vite React Tailwind Template">
 </p>
 
-# Vite React Tailwind Template
+# Reaction Time Test
 
 [![build](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml)
 [![test](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml)

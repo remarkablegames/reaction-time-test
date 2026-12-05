@@ -118,7 +118,7 @@ export function App() {
     <main className="flex min-h-screen w-full flex-col items-center justify-center gap-6 p-6 text-center dark:text-slate-100">
       <header className="space-y-2">
         <h1 className="text-3xl font-bold sm:text-4xl">Reaction Time Test</h1>
-        <p className="max-w-md text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-md max-w-md text-slate-600 dark:text-slate-400">
           Click the board when it turns green. Your time is measured in
           milliseconds.
         </p>
@@ -190,7 +190,7 @@ export function App() {
         </div>
       </dl>
 
-      <p className="max-w-md text-sm text-slate-500 dark:text-slate-400">
+      <p className="text-md max-w-md text-slate-500 dark:text-slate-400">
         Age comparisons are approximate and just for fun.
       </p>
 

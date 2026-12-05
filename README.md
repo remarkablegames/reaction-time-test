@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="public/logo.svg" width="100" alt="Vite React Tailwind Template">
+  <img src="public/logo.svg" width="100" alt="Reaction Time Test">
 </p>
 
 # Reaction Time Test
 
-[![build](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml)
-[![test](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/remarkablegames/vite-react-tailwind-template/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/vite-react-tailwind-template)
+[![build](https://github.com/remarkablegames/reaction-time-test/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/reaction-time-test/actions/workflows/build.yml)
+[![test](https://github.com/remarkablegames/reaction-time-test/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/reaction-time-test/actions/workflows/test.yml)
+[![codecov](https://codecov.io/gh/remarkablegames/reaction-time-test/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/reaction-time-test)
 
-⚡ Vite React Tailwind Template
+⚡ Reaction Time Test
 
 Play in your browser:
 
-- [remarkablegames](https://remarkablegames.org/vite-react-tailwind-template/)
+- [remarkablegames](https://remarkablegames.org/reaction-time-test/)
 
 Or download for desktop:
 
-- [Windows](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/windows.zip)
-- [macOS](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/macos.zip)
-- [Linux](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/linux.zip)
+- [Windows](https://github.com/remarkablegames/reaction-time-test/releases/latest/download/windows.zip)
+- [macOS](https://github.com/remarkablegames/reaction-time-test/releases/latest/download/macos.zip)
+- [Linux](https://github.com/remarkablegames/reaction-time-test/releases/latest/download/linux.zip)
 
 ## Prerequisites
 
@@ -33,8 +33,8 @@ brew install nvm
 Clone the repository:
 
 ```sh
-git clone https://github.com/remarkablegames/vite-react-tailwind-template.git
-cd vite-react-tailwind-template
+git clone https://github.com/remarkablegames/reaction-time-test.git
+cd reaction-time-test
 ```
 
 Install the dependencies:

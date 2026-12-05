@@ -1,7 +1,7 @@
 {
   "name": "Reaction Time Test",
   "short_name": "Reaction Time Test",
-  "description": "Reaction Time Test",
+  "description": "⏱️ Measure your reaction time!",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",

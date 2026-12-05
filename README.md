@@ -8,7 +8,7 @@
 [![test](https://github.com/remarkablegames/reaction-time-test/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/reaction-time-test/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/remarkablegames/reaction-time-test/graph/badge.svg?token=7T0D1tVhbg)](https://codecov.io/gh/remarkablegames/reaction-time-test)
 
-⚡ Reaction Time Test
+⏱️ Measure your reaction time!
 
 Play in your browser:
 

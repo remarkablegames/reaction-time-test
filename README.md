@@ -14,6 +14,17 @@ Play in your browser:
 
 - [remarkablegames](https://remarkablegames.org/reaction-time-test/)
 
+## How to Play
+
+1. Click or tap the board to start a round.
+2. Wait for the board to turn green.
+3. Click or tap as soon as it does.
+4. Click again to retry. Clicking early ends the round as too soon.
+
+Your personal best is saved in the browser.
+
+Reaction time ratings include approximate age comparisons. They're just for fun and aren't a scientific assessment.
+
 ## Prerequisites
 
 [nvm](https://github.com/nvm-sh/nvm#installing-and-updating):

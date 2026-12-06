@@ -8,12 +8,14 @@
 [![test](https://github.com/remarkablegames/reaction-time-test/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/reaction-time-test/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/remarkablegames/reaction-time-test/graph/badge.svg?token=7T0D1tVhbg)](https://codecov.io/gh/remarkablegames/reaction-time-test)
 
-⏱️ Measure your reaction time!
+⏱️ **Reaction Time Test** measures how fast you react. Wait for the board to turn green, then click as fast as you can.
 
 Play in your browser:
 
 - [Wavedash](https://wavedash.com/games/reaction-time-test)
 - [remarkablegames](https://remarkablegames.org/reaction-time-test/)
+
+Read the [blog post](https://remarkablegames.org/posts/reaction-time-test/).
 
 ## How to Play
 

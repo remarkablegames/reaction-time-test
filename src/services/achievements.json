@@ -7,7 +7,7 @@
     },
     {
       "identifier": "sub_300ms",
-      "display_name": "Fast",
+      "display_name": "Quick",
       "description": "Get a reaction time under 300ms",
       "stat_requirement": {
         "stat": "BEST_TIME",
@@ -16,7 +16,7 @@
     },
     {
       "identifier": "sub_200ms",
-      "display_name": "Speedy",
+      "display_name": "Sharp",
       "description": "Get a reaction time under 200ms",
       "stat_requirement": {
         "stat": "BEST_TIME",

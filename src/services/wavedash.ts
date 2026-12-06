@@ -133,6 +133,44 @@ export function syncNewBestTime(bestTime: number): void {
   setAchievements(wavedashSdk, bestTime);
 }
 
+export async function fetchWavedashBestTime(): Promise<number | null> {
+  const wavedashSdk = getSdk();
+
+  if (wavedashSdk === null) {
+    return null;
+  }
+
+  try {
+    const leaderboardId = await ensureLeaderboard(wavedashSdk);
+
+    if (leaderboardId === null) {
+      return null;
+    }
+
+    const response = await wavedashSdk.getMyLeaderboardEntries(leaderboardId);
+
+    if (!response.success) {
+      return null;
+    }
+
+    let bestScore: number | null = null;
+
+    for (const entry of response.data) {
+      const score = entry.score;
+
+      if (typeof score === 'number' && Number.isFinite(score) && score >= 0) {
+        if (bestScore === null || score < bestScore) {
+          bestScore = score;
+        }
+      }
+    }
+
+    return bestScore;
+  } catch {
+    return null;
+  }
+}
+
 /** Clears cached SDK and leaderboard id (for tests only). */
 export function resetWavedashStateForTesting(): void {
   sdk = null;

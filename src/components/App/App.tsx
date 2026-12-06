@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { syncNewBestTime } from 'src/services/wavedash';
+import { fetchWavedashBestTime, syncNewBestTime } from 'src/services/wavedash';
 import { getBestTime, saveBestTime } from 'src/utils/bestTime';
 import { getRating } from 'src/utils/rating';
 
@@ -77,6 +77,36 @@ export function App() {
       startedAt.current = performance.now();
     }
   }, [phase]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function syncFromWavedash() {
+      const wavedashBest = await fetchWavedashBestTime();
+
+      /* v8 ignore start */
+      if (cancelled) {
+        return;
+      }
+      /* v8 ignore stop */
+
+      const localBest = getBestTime();
+
+      if (
+        wavedashBest !== null &&
+        (localBest === null || wavedashBest < localBest)
+      ) {
+        saveBestTime(wavedashBest);
+        setBestTime(wavedashBest);
+      }
+    }
+
+    void syncFromWavedash();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const average =
     attempts.length === 0

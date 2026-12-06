@@ -1,5 +1,12 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { resetWavedashStateForTesting } from 'src/services/wavedash';
 import { getBestTime, LOCAL_STORAGE_KEY } from 'src/utils/bestTime';
 
 import { App } from '.';
@@ -9,6 +16,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  resetWavedashStateForTesting();
+  delete (window as unknown as { Wavedash?: unknown }).Wavedash;
   vi.restoreAllMocks();
   vi.useRealTimers();
 });
@@ -207,5 +216,59 @@ describe('App', () => {
     expect(screen.getByText('New personal best!')).toBeVisible();
     expect(screen.getAllByText('264 ms')).toHaveLength(3);
     expect(getBestTime()).toBe(264);
+  });
+
+  it('syncs better best time from Wavedash into localStorage on mount', async () => {
+    const mockSdk = {
+      getOrCreateLeaderboard: vi.fn().mockResolvedValue({
+        success: true,
+        data: { id: 'leaderboard-1' },
+      }),
+      getMyLeaderboardEntries: vi.fn().mockResolvedValue({
+        success: true,
+        data: [{ score: 150 }],
+      }),
+    };
+
+    (window as unknown as { Wavedash?: unknown }).Wavedash = mockSdk;
+
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({ bestTime: 300 }));
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText('150 ms')).toBeVisible();
+    });
+
+    expect(getBestTime()).toBe(150);
+
+    delete (window as unknown as { Wavedash?: unknown }).Wavedash;
+  });
+
+  it('keeps local best time when Wavedash is worse', async () => {
+    const mockSdk = {
+      getOrCreateLeaderboard: vi.fn().mockResolvedValue({
+        success: true,
+        data: { id: 'leaderboard-1' },
+      }),
+      getMyLeaderboardEntries: vi.fn().mockResolvedValue({
+        success: true,
+        data: [{ score: 300 }],
+      }),
+    };
+
+    (window as unknown as { Wavedash?: unknown }).Wavedash = mockSdk;
+
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({ bestTime: 200 }));
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText('200 ms')).toBeVisible();
+    });
+
+    expect(getBestTime()).toBe(200);
+
+    delete (window as unknown as { Wavedash?: unknown }).Wavedash;
   });
 });

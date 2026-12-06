@@ -1,4 +1,5 @@
 import {
+  fetchWavedashBestTime,
   getAchievementsForBestTime,
   getSdk,
   resetWavedashStateForTesting,
@@ -7,6 +8,7 @@ import {
 
 const mockSdk = {
   getOrCreateLeaderboard: vi.fn(),
+  getMyLeaderboardEntries: vi.fn(),
   uploadLeaderboardScore: vi.fn(),
   setAchievement: vi.fn(),
   storeStats: vi.fn(),
@@ -24,6 +26,7 @@ describe('wavedash service', () => {
   beforeEach(() => {
     resetWavedashStateForTesting();
     mockSdk.getOrCreateLeaderboard.mockReset();
+    mockSdk.getMyLeaderboardEntries.mockReset();
     mockSdk.uploadLeaderboardScore.mockReset();
     mockSdk.setAchievement.mockReset();
     mockSdk.storeStats.mockReset();
@@ -45,6 +48,90 @@ describe('wavedash service', () => {
       resetWavedashStateForTesting();
 
       expect(getSdk()).toBeNull();
+    });
+  });
+
+  describe('fetchWavedashBestTime', () => {
+    it('returns null when window.Wavedash is undefined', async () => {
+      uninstallSdk();
+      resetWavedashStateForTesting();
+
+      expect(await fetchWavedashBestTime()).toBeNull();
+    });
+
+    it('returns null when leaderboard creation fails', async () => {
+      installSdk(mockSdk);
+      mockSdk.getOrCreateLeaderboard.mockRejectedValue(new Error('boom'));
+
+      expect(await fetchWavedashBestTime()).toBeNull();
+    });
+
+    it('returns null when entries fetch is unsuccessful', async () => {
+      installSdk(mockSdk);
+      mockSdk.getOrCreateLeaderboard.mockResolvedValue({
+        success: true,
+        data: { id: 'leaderboard-1' },
+      });
+      mockSdk.getMyLeaderboardEntries.mockResolvedValue({
+        success: false,
+        data: null,
+        message: 'not found',
+      });
+
+      expect(await fetchWavedashBestTime()).toBeNull();
+    });
+
+    it('returns null for empty entries', async () => {
+      installSdk(mockSdk);
+      mockSdk.getOrCreateLeaderboard.mockResolvedValue({
+        success: true,
+        data: { id: 'leaderboard-1' },
+      });
+      mockSdk.getMyLeaderboardEntries.mockResolvedValue({
+        success: true,
+        data: [],
+      });
+
+      expect(await fetchWavedashBestTime()).toBeNull();
+    });
+
+    it('returns the lowest score from entries', async () => {
+      installSdk(mockSdk);
+      mockSdk.getOrCreateLeaderboard.mockResolvedValue({
+        success: true,
+        data: { id: 'leaderboard-1' },
+      });
+      mockSdk.getMyLeaderboardEntries.mockResolvedValue({
+        success: true,
+        data: [{ score: 300 }, { score: 200 }, { score: 250 }],
+      });
+
+      expect(await fetchWavedashBestTime()).toBe(200);
+    });
+
+    it('ignores entries with invalid scores', async () => {
+      installSdk(mockSdk);
+      mockSdk.getOrCreateLeaderboard.mockResolvedValue({
+        success: true,
+        data: { id: 'leaderboard-1' },
+      });
+      mockSdk.getMyLeaderboardEntries.mockResolvedValue({
+        success: true,
+        data: [{ score: -1 }, { score: 200 }, { score: NaN }],
+      });
+
+      expect(await fetchWavedashBestTime()).toBe(200);
+    });
+
+    it('returns null when entries fetch throws', async () => {
+      installSdk(mockSdk);
+      mockSdk.getOrCreateLeaderboard.mockResolvedValue({
+        success: true,
+        data: { id: 'leaderboard-1' },
+      });
+      mockSdk.getMyLeaderboardEntries.mockRejectedValue(new Error('boom'));
+
+      expect(await fetchWavedashBestTime()).toBeNull();
     });
   });
 

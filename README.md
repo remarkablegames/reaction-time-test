@@ -12,6 +12,7 @@
 
 Play in your browser:
 
+- [Wavedash](https://wavedash.com/games/reaction-time-test)
 - [remarkablegames](https://remarkablegames.org/reaction-time-test/)
 
 ## How to Play

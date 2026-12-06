@@ -19,11 +19,16 @@ Play in your browser:
 1. Click or tap the board to start a round.
 2. Wait for the board to turn green.
 3. Click or tap as soon as it does.
-4. Click again to retry. Clicking early ends the round as too soon.
+4. Click or tap again to retry. Clicking or tapping too early ends the round as too soon.
 
-Your personal best is saved in the browser.
+> [!NOTE]
+> Reaction time ratings include rough comparisons with typical results by age. They're just for fun, not a scientific assessment.
 
-Reaction time ratings include approximate age comparisons. They're just for fun and aren't a scientific assessment.
+## Features
+
+- **Light/dark mode:** Adapts to your system color scheme.
+- **Personal best:** Saves your fastest time.
+- **Responsive:** Plays on desktop and mobile.
 
 ## Prerequisites
 

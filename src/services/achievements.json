@@ -1,0 +1,42 @@
+{
+  "achievements": [
+    {
+      "identifier": "first_best",
+      "display_name": "First Try",
+      "description": "Set your first best time"
+    },
+    {
+      "identifier": "sub_300ms",
+      "display_name": "Fast",
+      "description": "Get a reaction time under 300ms",
+      "stat_requirement": {
+        "stat": "BEST_TIME",
+        "threshold": 300
+      }
+    },
+    {
+      "identifier": "sub_200ms",
+      "display_name": "Speedy",
+      "description": "Get a reaction time under 200ms",
+      "stat_requirement": {
+        "stat": "BEST_TIME",
+        "threshold": 200
+      }
+    },
+    {
+      "identifier": "sub_100ms",
+      "display_name": "Lightning",
+      "description": "Get a reaction time under 100ms",
+      "stat_requirement": {
+        "stat": "BEST_TIME",
+        "threshold": 100
+      }
+    }
+  ],
+  "stats": [
+    {
+      "identifier": "BEST_TIME",
+      "display_name": "Best Time"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/logo.svg" width="100" alt="Reaction Time Test">
+  <img src="public/cover.jpeg" width="600" alt="Reaction Time Test">
 </p>
 
 # Reaction Time Test

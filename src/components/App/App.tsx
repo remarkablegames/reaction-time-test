@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { syncNewBestTime } from 'src/services/wavedash';
 import { getBestTime, saveBestTime } from 'src/utils/bestTime';
 import { getRating } from 'src/utils/rating';
 
@@ -103,10 +104,17 @@ export function App() {
     if (phase === 'ready') {
       const time = Math.round(performance.now() - startedAt.current);
 
+      const newBest = bestTime === null || time < bestTime;
+
       setReactionTime(time);
       setAttempts((previousAttempts) => [...previousAttempts, time]);
-      setIsNewBest(bestTime === null || time < bestTime);
+      setIsNewBest(newBest);
       setBestTime(saveBestTime(time));
+
+      if (newBest) {
+        syncNewBestTime(time);
+      }
+
       setPhase('result');
       return;
     }
